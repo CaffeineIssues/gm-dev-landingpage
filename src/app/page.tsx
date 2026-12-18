@@ -1,19 +1,20 @@
-import React from 'react';
-import Image from 'next/image';
-import Header from './Theme/Header/HorizontalNavBar/Main';
-import Footer from './Theme/Footer/Main';
-import ShowCase from './Sections/ShowCase';
-import Clients from './Sections/Clients';
-import Services from './Sections/Services';
-import Contact from './Sections/Contact';
+import Nav from '@/components/Nav';
+import Hero from '@/components/Hero';
+import Highlights from '@/components/Highlights';
+import Cases from '@/components/Cases';
+import Contact from '@/components/Contact';
+import Footer from '@/components/Footer';
+
 export default function Home() {
   return (
     <>
-      <Header />
-      <ShowCase />
-      <Clients />
-      <Services />
-      <Contact />
+      <Nav />
+      <main>
+        <Hero />
+        <Highlights />
+        <Cases />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

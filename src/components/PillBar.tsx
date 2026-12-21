@@ -16,7 +16,7 @@ type Props = {
 export default function PillBar({ logo, name, subtitle, stats = [], cta, barClass = 'bg-mist', ctaClass = 'bg-ink text-white', nameClass = 'text-ink' }: Props) {
   const external = cta.href.startsWith('http');
   return (
-    <div className={`flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-[32px] py-5 pl-6 pr-5 text-left sm:rounded-full sm:pl-9 ${barClass}`}>
+    <div className={`flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-5 rounded-[28px] p-5 text-left sm:p-8 lg:rounded-full lg:px-12 ${barClass}`}>
       <div className="flex items-center gap-3">
         <span className="font-wide flex h-9 w-9 items-center justify-center rounded-[9px] text-[15px] font-extrabold text-white" style={{ background: logo.color }} aria-hidden="true">
           {logo.letter}
@@ -36,7 +36,7 @@ export default function PillBar({ logo, name, subtitle, stats = [], cta, barClas
           </span>
         </div>
       ))}
-      <a href={cta.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`btn ${ctaClass}`}>
+      <a href={cta.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`btn w-full sm:w-auto ${ctaClass}`}>
         {cta.label} →
       </a>
     </div>

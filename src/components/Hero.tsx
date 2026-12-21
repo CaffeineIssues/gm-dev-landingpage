@@ -1,12 +1,23 @@
+import Image from 'next/image';
 import { hero } from '@/content/site';
-import Media from './Media';
 
 export default function Hero() {
   return (
-    <section id="topo" className="mx-auto flex max-w-[1000px] flex-col items-center gap-6 px-6 pt-24 text-center">
-      <h1 className="font-wide max-w-[900px] text-[clamp(26px,7vw,58px)] sm:text-[clamp(36px,4.6vw,58px)] font-extrabold leading-[1.08]">{hero.title}</h1>
-      <p className="text-lg leading-relaxed text-body">{hero.subtitle}</p>
-      <Media src={hero.image} label={hero.imageLabel} priority tone="bg-[#F1F1F3]" className="mt-6 aspect-[6/5] w-full max-w-[560px]" fit="cover" />
+    <section id="topo" className="flex flex-col items-center px-3 pt-[clamp(64px,8vw,122px)] text-center">
+      <h1 className="font-wide text-[7.4vw] sm:text-[clamp(42px,4.95vw,68px)] font-bold leading-[1.06] tracking-[-0.025em]">
+        {hero.title.map(line => <span className="block" key={line}>{line}</span>)}
+      </h1>
+      <p className="mt-5 text-[clamp(13px,1.55vw,21px)] font-medium tracking-tight sm:mt-7">{hero.subtitle}</p>
+      <Image
+        src={hero.image}
+        alt={hero.imageLabel}
+        width={1374}
+        height={1145}
+        priority
+        quality={92}
+        sizes="(max-width: 640px) 84vw, 560px"
+        className="mt-[clamp(36px,3.5vw,56px)] h-auto w-[min(84vw,52vh,560px)] translate-x-[4%]"
+      />
     </section>
   );
 }

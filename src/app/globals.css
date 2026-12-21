@@ -11,13 +11,46 @@ body {
 }
 
 @layer components {
-  /* Extra-wide, heavy headline type (Archivo at 125% width). */
+  /* Extra-wide, heavy headline type (Archivo at 115% width). */
   .font-wide {
     @apply font-display;
-    font-stretch: 125%;
-    font-variation-settings: 'wdth' 125;
+    font-stretch: 115%;
+    font-variation-settings: 'wdth' 115;
   }
   .btn {
-    @apply font-wide inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[13px] font-extrabold transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+    @apply font-wide inline-flex items-center justify-center gap-2 rounded-full px-5 sm:px-7 py-4 text-[13px] font-extrabold transition-transform motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
   }
+}
+
+
+html {
+  scroll-padding-top: 7rem;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Match the rounded glass in the device image, in its 750 × 250 viewBox. */
+.deovita-display {
+  clip-path: path('M 86 78 H 664 Q 693 78 698 86 L 733 145 Q 738 154 709 154 H 41 Q 12 154 17 145 L 52 86 Q 57 78 86 78 Z');
+}
+
+/* Map the four display corners in the photo (120,3), (312,18),
+   (291,425), (107,417) onto the device with the header at the right. */
+.deovita-display img {
+  max-width: none;
+  transform-origin: top left;
+  filter: url(#screen-detail);
+  transform: matrix3d(
+    -0.16148569, 0.26367986, 0, -0.000647888,
+    -1.42683224, 0.00074627, 0, -0.000116928,
+    0, 0, 1, 0,
+    662.53728, 40.26458, 0, 1
+  );
 }

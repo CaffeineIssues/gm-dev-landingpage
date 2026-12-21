@@ -12,7 +12,7 @@ export default function Home() {
       <main>
         <Hero />
         <Highlights />
-        <Cases />
+        <div className="bg-mist"><Cases /></div>
         <Contact />
       </main>
       <Footer />

@@ -1,31 +1,30 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { contact } from '@/content/site';
+import { contact, formCopy } from '@/content/site';
 import Icon from './Icon';
 
 const socials = [
   { name: 'whatsapp', label: 'WhatsApp', href: contact.whatsapp },
-  { name: 'linkedin', label: 'LinkedIn', href: contact.linkedin },
   { name: 'github', label: 'GitHub', href: contact.github },
-  { name: 'instagram', label: 'Instagram', href: contact.instagram },
 ] as const;
 
-const field = 'w-full rounded-md border border-[#E2E2E6] bg-white px-[18px] py-4 text-sm outline-none placeholder:text-[#8A8A94] focus:border-ink';
+const field = 'w-full rounded-md border border-[#888892] bg-white px-[18px] py-4 text-sm outline-none placeholder:text-muted focus:border-ink';
 
 /**
  * No backend yet: submitting opens WhatsApp with the message filled in.
  * To receive it by e-mail instead, point the form at Formspree, Resend or an API route.
  */
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [link, setLink] = useState('');
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const text = `Olá! Sou ${data.get('nome')} (${data.get('email')}).\n\n${data.get('mensagem')}`;
-    window.open(`${contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    setSent(true);
+    const text = formCopy.message(data);
+    const url = `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+    setLink(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -39,29 +38,29 @@ export default function Contact() {
           ))}
         </div>
         <h2 className="font-wide text-center text-[30px] font-extrabold leading-[1.15]">
-          Seu projeto travou?
+          {formCopy.title}
           <br />
-          Conta pra gente
+          {formCopy.invitation}
         </h2>
-        <form onSubmit={onSubmit} className="flex w-full flex-col gap-[18px]">
+        <form onChange={() => setLink('')} onSubmit={onSubmit} className="flex w-full flex-col gap-[18px]">
           <div className="flex flex-wrap gap-4">
             <label className="flex flex-[1_1_200px] flex-col gap-2 text-xs">
-              Nome
-              <input name="nome" required placeholder="Seu nome" className={field} />
+              {formCopy.name}
+              <input name="nome" autoComplete="name" required placeholder={formCopy.nameHint} className={field} />
             </label>
             <label className="flex flex-[1_1_200px] flex-col gap-2 text-xs">
-              E-mail
-              <input name="email" type="email" required placeholder="voce@empresa.com" className={field} />
+              {formCopy.email}
+              <input name="email" autoComplete="email" type="email" required placeholder={formCopy.emailHint} className={field} />
             </label>
           </div>
           <label className="flex flex-col gap-2 text-xs">
-            Sobre o projeto
-            <textarea name="mensagem" required rows={5} placeholder="O que você tem hoje e onde travou" className={`${field} resize-y`} />
+            {formCopy.project}
+            <textarea name="mensagem" required rows={5} placeholder={formCopy.projectHint} className={`${field} resize-y`} />
           </label>
           <button type="submit" className="btn self-start bg-ink px-[30px] text-white">
-            Enviar
+            {formCopy.submit}
           </button>
-          {sent && <p role="status" className="text-sm text-muted">Abrimos o WhatsApp com a sua mensagem. É só enviar por lá.</p>}
+          {link && <p role="status" className="text-sm text-muted">{formCopy.confirm} <a className="underline" href={link} target="_blank" rel="noopener noreferrer">{formCopy.reopen}</a></p>}
         </form>
       </div>
     </section>

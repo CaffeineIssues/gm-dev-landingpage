@@ -2,22 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: white
+  @apply bg-white font-sans text-ink antialiased;
 }
-/*0EA5E9*/
+
+@layer components {
+  /* Extra-wide, heavy headline type (Archivo at 125% width). */
+  .font-wide {
+    @apply font-display;
+    font-stretch: 125%;
+    font-variation-settings: 'wdth' 125;
+  }
+  .btn {
+    @apply font-wide inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[13px] font-extrabold transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+}

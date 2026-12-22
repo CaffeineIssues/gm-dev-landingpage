@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="476" viewBox="0 44 960 476">
+  <title>Integração entre o WinThor da Infinity e a IQVIA</title>
+  <defs>
+    <linearGradient id="rim">
+      <stop stop-color="#e8ad87"/><stop offset=".06" stop-color="#fff2dd"/><stop offset=".47" stop-color="#f0c09f"/><stop offset=".54" stop-color="#cf8a64"/><stop offset=".95" stop-color="#e5aa83"/><stop offset="1" stop-color="#b97656"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".3" y2="1">
+      <stop stop-color="#ffebd5"/><stop offset=".7" stop-color="#fffdf6"/><stop offset="1" stop-color="#ffe5c3"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".4" y2="1">
+      <stop stop-color="#23395b"/><stop offset="1" stop-color="#112037"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#5debff"/><stop offset="1" stop-color="#1484de"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffc163"/><stop offset="1" stop-color="#fc7030"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#521704" stop-opacity=".65"/><stop offset="1" stop-color="#521704" stop-opacity="0"/>
+    </radialGradient>
+    <g id="base">
+      <ellipse cy="95" rx="205" ry="90" fill="url(#shade)"/>
+      <path d="M-168 0H168V36Q168 50 145 60L32 111Q0 125-32 111L-145 60Q-168 50-168 36Z" fill="url(#rim)"/>
+      <path d="M-145-22L-32-73Q0-87 32-73L145-22Q190 0 145 22L32 73Q0 87-32 73L-145 22Q-190 0-145-22Z" fill="url(#top)" stroke="#fff2db" stroke-width="4"/>
+      <ellipse cy="3" rx="143" ry="49" fill="url(#shade)" opacity=".55"/>
+    </g>
+    <g id="window">
+      <rect x="-121" y="-170" width="250" height="190" rx="20" fill="#b4826e"/>
+      <rect x="-128" y="-170" width="250" height="190" rx="20" fill="#fff9ef"/>
+      <rect x="-118" y="-160" width="230" height="170" rx="13" fill="url(#glass)"/>
+      <g fill="#c2d2e5"><circle cx="-99" cy="-142" r="4"/><circle cx="-85" cy="-142" r="4"/><circle cx="-71" cy="-142" r="4"/></g>
+      <path d="M-118-125H112" stroke="#51627d" stroke-width="2"/>
+    </g>
+    <g id="row">
+      <rect width="20" height="20" rx="5" fill="url(#amber)"/>
+      <path d="M5 10l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.8"/>
+      <rect x="32" y="2" width="85" height="6" rx="3" fill="#f3f7ff"/>
+      <rect x="32" y="14" width="58" height="5" rx="2.5" fill="#849bb8"/>
+      <rect x="143" y="5" width="47" height="10" rx="5" fill="#fbb974"/>
+    </g>
+    <path id="wire" d="M300 266H414Q433 266 443 251L463 230Q474 215 495 215H700"/>
+  </defs>
+  <style>
+    .packets {stroke-dasharray: 14 58;stroke-dashoffset: 18}
+    @media (prefers-reduced-motion:no-preference) {
+      .packets {animation: send 1.6s linear infinite}
+      @keyframes send {to {stroke-dashoffset:-54}}
+    }
+  </style>
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#ffcf97" stroke-width="4" opacity=".65">
+      <use xlink:href="#wire"/><use xlink:href="#wire" y="38"/><use xlink:href="#wire" y="76"/>
+    </g>
+    <g stroke="#fff8cb" stroke-width="10" class="packets">
+      <use xlink:href="#wire"/><use xlink:href="#wire" y="38"/><use xlink:href="#wire" y="76"/>
+    </g>
+  </g>
+  <g transform="translate(201 303)">
+    <use xlink:href="#base"/>
+    <g transform="matrix(1 .18 0 1 0 -25)">
+      <use xlink:href="#window"/>
+      <use xlink:href="#row" x="-98" y="-106"/>
+      <use xlink:href="#row" x="-98" y="-70"/>
+      <use xlink:href="#row" x="-98" y="-34"/>
+    </g>
+  </g>
+  <g transform="translate(759 303)">
+    <use xlink:href="#base"/>
+    <g transform="matrix(1 -.18 0 1 0 -25)">
+      <use xlink:href="#window"/>
+      <path d="M-98-97H90M-98-60H90M-98-23H90" stroke="#485a77" stroke-width="2" stroke-dasharray="5 5"/>
+      <g fill="url(#blue)">
+        <rect x="-96" y="-43" width="26" height="38" rx="4"/>
+        <rect x="-56" y="-63" width="26" height="58" rx="4"/>
+        <rect x="-16" y="-47" width="26" height="42" rx="4"/>
+        <rect x="24" y="-77" width="26" height="72" rx="4"/>
+        <rect x="64" y="-99" width="26" height="94" rx="4"/>
+      </g>
+      <path d="M-83-63L-43-84-3-68 37-97 77-113" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" fill="none"/>
+      <g fill="white"><circle cx="-43" cy="-84" r="6"/><circle cx="-3" cy="-68" r="6"/><circle cx="37" cy="-97" r="6"/></g>
+    </g>
+  </g>
+  <g fill="#fff9ef" font-family="Arial,Liberation Sans,sans-serif" text-anchor="middle" font-weight="700" font-size="36">
+    <text x="201" y="490">WinThor</text>
+    <text x="759" y="490">IQVIA</text>
+  </g>
+</svg>

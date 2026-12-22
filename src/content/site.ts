@@ -49,8 +49,6 @@ export const highlightFeature = {
 };
 
 export const highlights: { icon: IconName; title: string; text: string; href?: string }[] = [
-  { icon: 'phone', title: '100 mil+ downloads', text: 'App DeoVita, reconstruído do zero depois de anos travado.', href: '#cases' },
-  { icon: 'money', title: 'R$ 1,4 milhões/ano economizados', text: 'Telemedicina própria no lugar de uma API cara de terceiros.', href: '#cases' },
   { icon: 'search', title: 'Diagnóstico antes da proposta', text: 'Analisamos o código e o que já existe antes de orçar.' },
   { icon: 'sprint', title: 'Entregas frequentes', text: 'Você acompanha o progresso e testa cada entrega.' },
   { icon: 'paw', title: 'LaPets, nosso SaaS', text: 'Produto próprio para o mercado pet, criado e mantido pela GM.', href: '#lapets' },
@@ -67,13 +65,12 @@ export const featuredCase = {
   image: '/images/cases/deovita.jpg',
   device: '/images/cases/deovita-phone.webp',
   imageLabel: 'Tela inicial do aplicativo DeoVita com telemedicina, clube de vantagens e atendimento presencial',
-  logo: { letter: 'D', color: '#087653' },
+  logo: '/logo/deovita.png',
   subtitle: 'Saúde · App mobile',
   stats: [
     { icon: 'phone', value: '100 mil+', label: 'downloads' },
     { icon: 'money', value: 'R$ 1,4 milhões/ano', label: 'de economia' },
   ] as Stat[],
-  cta: { label: 'Case DeoVita', href: '#contato' },
 };
 
 export const rescueCard = {
@@ -81,16 +78,18 @@ export const rescueCard = {
   title: 'Seu projeto parou no meio do caminho?',
   text: 'Avaliamos o código, identificamos o que dá para aproveitar e montamos um plano para colocar seu projeto no ar.',
   cta: { label: 'Pedir diagnóstico', href: '#contato' },
-  image: '/images/rescue-3d.webp',
-  imageLabel: 'Engrenagem, código, foguete e lista de tarefas',
+  image: '/images/rescue-office.png',
+  imageLabel: 'Equipe de desenvolvimento em um terraço ao anoitecer, em pixel art',
 };
 
 export const lapets = {
   brand: 'LaPets',
+  wordmark: '/logo/lapets.svg',
+  logo: '/logo/lapets-icon.svg',
   title: 'Nosso SaaS para o mercado pet',
   text: 'O LaPets é um produto próprio da GM. Nossa equipe cuida de cada etapa, do desenvolvimento à manutenção e às novas versões.',
   image: '/images/cases/lapets-phone.webp',
-  imageLabel: 'Mão segurando um celular com a foto de um cachorro',
+  imageLabel: 'Tela de atendimento do LaPets com filas e conversas de exemplo pelo WhatsApp',
   site: 'lapets.com.br',
   cta: { label: 'Conhecer o LaPets', href: 'https://lapets.com.br' },
 };
@@ -99,50 +98,65 @@ export const splitCase = {
   brand: 'Central Drilling Connect',
   title: 'Software sob medida para perfuração',
   text: 'Desenvolvemos o Central Drilling Connect para atender à rotina de quem trabalha com perfuração.',
-  image: '/images/cases/central-phone.webp',
-  imageLabel: 'Dois celulares com fotos de plataformas de perfuração',
-  logo: { letter: 'C', color: '#1F2937' },
+  screens: [
+    { src: '/images/cases/cdconnect-map.png', crop: { x: 138, y: 7, width: 402 }, alt: 'Localização de um poço no mapa por satélite do CDConnect' },
+    { src: '/images/cases/cdconnect-profile.png', crop: { x: 159, y: 98, width: 360 }, alt: 'Perfil construtivo e litológico do poço no CDConnect' },
+  ],
+  logo: '/logo/cdconnect.png',
   subtitle: 'Plataforma sob medida',
   cta: { label: 'Pedir proposta', href: '#contato' },
 };
 
 export type GridCard = {
-  theme: 'teal' | 'white' | 'rust' | 'gray';
+  routeMap?: string;
+  laptop?: boolean;
+  logo?: { src: string; width: number; height: number };
+  clientLogo?: string;
+  integrationLogos?: { infinity: string; iqvia: string };
   eyebrow: string;
   title: string;
   text: string;
   cta: { label: string; href: string };
-  image: string;
-  imageLabel: string;
-};
+} & (
+  | { theme: 'teal' | 'white' | 'rust'; id: 'rastreiocar' | 'ldesk' | 'infinity-iqvia'; image: string; imageLabel: string }
+  | { theme: 'gray'; id: 'sites' }
+);
 
 export const gridCards: GridCard[] = [
   {
+    id: 'rastreiocar',
     theme: 'teal',
     eyebrow: 'App mobile',
     title: 'Rastreio Car',
+    logo: { src: '/logo/rastreiocar-light.svg', width: 147, height: 55 },
     text: 'Aplicativo para acompanhar a localização de veículos pelo celular.',
     cta: { label: 'Criar um app', href: '#contato' },
-    image: '/images/cases/rastreio.webp',
-    imageLabel: 'Carro e marcador de localização no mapa',
+    routeMap: '/images/cases/rastreiocar-route.png',
+    image: '/images/cases/rastreiocar-historico.png',
+    imageLabel: 'Histórico do Rastreio Car com rota simulada pelas ruas do Meireles, em Fortaleza',
   },
   {
+    id: 'ldesk',
     theme: 'white',
     eyebrow: 'Sistema · Listados',
+    clientLogo: '/logo/listados.png',
     title: 'LDesk',
     text: 'Sistema desenvolvido sob medida para a equipe da Listados.',
     cta: { label: 'Criar um sistema', href: '#contato' },
-    image: '/images/cases/ldesk.webp',
-    imageLabel: 'Notebook com pasta de documentos',
+    laptop: true,
+    image: '/images/cases/ldesk-dashboard.svg',
+    imageLabel: 'LDesk com painel de suporte e lista de tickets simulados',
   },
   {
+    id: 'infinity-iqvia',
     theme: 'rust',
     eyebrow: 'Integração',
     title: 'Infinity + IQVIA',
-    text: 'Conectamos os sistemas da Infinity Distribuidora e da IQVIA para a troca de dados.',
+    integrationLogos: { infinity: '/logo/infinity.png', iqvia: '/logo/iqvia.svg' },
+    text: 'A Infinity Distribuidora usa o WinThor para gerenciar suas operações. Integramos esse sistema aos da IQVIA, empresa de tecnologia e análise de dados para o setor de saúde.',
     cta: { label: 'Integrar sistemas', href: '#contato' },
-    image: '/images/cases/infinity-iqvia.webp',
-    imageLabel: 'Servidores conectados',
+    image: '/images/cases/winthor-iqvia.svg',
+    imageLabel: 'Troca de dados entre o WinThor da Infinity Distribuidora e a IQVIA',
   },
   {
     theme: 'gray',
@@ -150,16 +164,15 @@ export const gridCards: GridCard[] = [
     title: 'Sites institucionais',
     text: 'JULIPET 24 horas, SS&B Construtora, SINCONPE/CE e Protege Express.',
     cta: { label: 'Criar um site', href: '#contato' },
-    image: '/images/cases/websites.webp',
-    imageLabel: 'Janelas de navegador sobrepostas',
+    id: 'sites',
   },
 ];
 
 export const services = [
-  { label: 'Resgate de projetos', href: '#resgate' },
-  { label: 'Novos softwares', href: '#servicos' },
-  { label: 'Upgrade de software', href: '#servicos' },
-  { label: 'APIs e integrações', href: '#servicos' },
+  { label: 'Resgate de projetos', href: '#resgate', text: 'Revisamos o código, separamos o que pode ser aproveitado e definimos a ordem das correções para retomar as entregas.', example: 'Como funciona' },
+  { label: 'Novos softwares', href: '#ldesk', text: 'Da primeira versão ao lançamento, criamos aplicativos e sistemas web para a rotina da sua equipe.', example: 'Ver o LDesk' },
+  { label: 'Upgrade de software', href: '#deovita', text: 'Atualizamos sistemas que ficaram difíceis de manter. Planejamos a migração por etapas e testamos os fluxos que sua equipe usa todos os dias.', example: 'Ver a DeoVita' },
+  { label: 'APIs e integrações', href: '#infinity-iqvia', text: 'Conectamos sistemas que precisam compartilhar informações, como um ERP e uma plataforma de análise de dados.', example: 'Ver Infinity + IQVIA' },
 ];
 
 export const formCopy = {
@@ -167,15 +180,15 @@ export const formCopy = {
   invitation: 'Conta pra gente',
   name: 'Nome',
   nameHint: 'Seu nome',
-  email: 'E-mail',
+  email: 'E-mail (opcional)',
   emailHint: 'voce@empresa.com',
   project: 'Sobre o projeto',
-  projectHint: 'O que você tem hoje e onde travou',
+  projectHint: 'O que você quer criar ou resolver?',
   submit: 'Continuar no WhatsApp',
   confirm: 'Confirme o envio no WhatsApp.',
   reopen: 'Abrir novamente',
   message: (data: FormData) =>
-    `Olá! Sou ${data.get('nome')} (${data.get('email')}).\n\n${data.get('mensagem')}`,
+    `Olá! Sou ${data.get('nome')}${data.get('email') ? ' (' + data.get('email') + ')' : ''}.\n\n${data.get('mensagem')}`,
 };
 
 export const footer = {

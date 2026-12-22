@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { company, contact, footer, nav, services } from '@/content/site';
 
 function Column({ title, items }: { title: string; items: { label: string; href: string }[] }) {
@@ -30,10 +31,16 @@ export default function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-10 gap-y-12">
           <div className="flex flex-[2_1_260px] flex-col gap-[18px]">
-            <div className="flex items-center gap-3">
-              <span className="font-wide flex h-10 w-10 items-center justify-center rounded-[10px] bg-white text-[15px] font-extrabold text-night">GM</span>
-              <span className="font-wide text-[clamp(13px,4vw,17px)] font-bold">{company.name}</span>
-            </div>
+            <a href="#topo" className="-ml-1.5 self-start transition-opacity hover:opacity-80">
+              <Image
+                src="/logo/white.png"
+                alt={company.name}
+                width={2083}
+                height={1271}
+                sizes="(min-width: 640px) 144px, 128px"
+                className="h-auto w-32 sm:w-36"
+              />
+            </a>
             <p className="max-w-[300px] text-sm leading-[1.7] text-[#B4B4BE]">{footer.description}</p>
           </div>
           <Column title={footer.navigation} items={nav.slice(1).map((n) => ({ label: n.href === '#contato' ? footer.contact : n.label, href: n.href }))} />
@@ -56,7 +63,7 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div aria-hidden="true" className="font-wide whitespace-nowrap px-2 pb-6 pt-2 text-center text-[clamp(18px,5.7vw,86px)] font-extrabold leading-none text-[#1C1C21]">
+      <div aria-hidden="true" className="font-wide whitespace-nowrap px-2 pb-6 pt-2 text-center text-[clamp(18px,5.3vw,86px)] font-extrabold leading-none text-[#787883]">
         {company.name.toUpperCase()}
       </div>
     </footer>

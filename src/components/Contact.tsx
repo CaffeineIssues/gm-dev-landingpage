@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { contact, formCopy } from '@/content/site';
+import { trackWhatsApp } from './PageEffects';
 import Icon from './Icon';
 
 const socials = [
@@ -9,7 +10,7 @@ const socials = [
   { name: 'github', label: 'GitHub', href: contact.github },
 ] as const;
 
-const field = 'w-full rounded-md border border-[#888892] bg-white px-[18px] py-4 text-sm outline-none placeholder:text-muted focus:border-ink';
+const field = 'w-full rounded-md border border-[#888892] bg-white px-[18px] py-4 text-base sm:text-sm outline-none placeholder:text-muted focus:border-ink';
 
 /**
  * No backend yet: submitting opens WhatsApp with the message filled in.
@@ -24,6 +25,7 @@ export default function Contact() {
     const text = formCopy.message(data);
     const url = `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
     setLink(url);
+    trackWhatsApp('whatsapp_form');
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
@@ -50,7 +52,7 @@ export default function Contact() {
             </label>
             <label className="flex flex-[1_1_200px] flex-col gap-2 text-xs">
               {formCopy.email}
-              <input name="email" autoComplete="email" type="email" required placeholder={formCopy.emailHint} className={field} />
+              <input name="email" autoComplete="email" type="email" placeholder={formCopy.emailHint} className={field} />
             </label>
           </div>
           <label className="flex flex-col gap-2 text-xs">

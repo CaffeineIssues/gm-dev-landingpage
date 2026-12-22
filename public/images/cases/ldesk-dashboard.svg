@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Roboto,Arial,Liberation Sans,sans-serif" fill="#252834">
+<title>LDesk — Dashboard e lista de tickets de demonstração</title>
+<defs>
+<linearGradient id="orange" x2="1" y2="1"><stop stop-color="#ff9e22"/><stop offset="1" stop-color="#ff7700"/></linearGradient>
+<linearGradient id="open" x2="0" y2="1"><stop stop-color="#ff9432" stop-opacity=".35"/><stop offset="1" stop-color="#ff9432" stop-opacity=".05"/></linearGradient>
+<linearGradient id="solved" x2="0" y2="1"><stop stop-color="#3ac977" stop-opacity=".35"/><stop offset="1" stop-color="#3ac977" stop-opacity=".05"/></linearGradient>
+<clipPath id="plot"><rect class="draw" x="246" y="432" width="628" height="292"/></clipPath>
+</defs>
+<style>
+.tip, #tickets { opacity: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .draw { animation: draw 14s ease-in-out infinite }
+  .tip { animation: inspect 14s ease-in-out infinite }
+  #tickets { animation: switch-page 14s ease-in-out infinite }
+  @keyframes draw { 0% { transform:translateX(-630px) } 22%,100% { transform:translateX(0) } }
+  @keyframes inspect { 0%,24%,45%,100% { opacity:0 } 28%,41% { opacity:1 } }
+  @keyframes switch-page { 0%,49%,100% { opacity:0 } 51%,98% { opacity:1 } }
+}
+/* Sidebar links in the enlarged SVG let readers hold either screen. */
+#home:target ~ #tickets { animation:none; opacity:0 }
+#tickets:target { animation:none; opacity:1 }
+#home:target ~ .tip { animation:none }
+#home:target ~ g .draw { animation:none }
+</style>
+<g id="home"/>
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#f2f4f8"/>
+<rect x="0" y="0" width="1280" height="72" rx="0" fill="white"/>
+<rect x="0" y="0" width="180" height="800" rx="0" fill="white"/>
+<image x="18" y="16" width="143" height="41" href="data:image/png;base64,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"/>
+<rect x="204" y="28" width="22" height="2.5" rx="1" fill="#248fc7"/>
+<rect x="204" y="35" width="15" height="2.5" rx="1" fill="#248fc7"/>
+<rect x="204" y="42" width="22" height="2.5" rx="1" fill="#248fc7"/>
+<text x="250" y="44" font-size="23" fill="#222533" font-weight="700" text-anchor="start">Dashboard</text>
+<circle cx="1100" cy="36" r="20" fill="#dcf1fa"/>
+<text x="1100" y="42" font-size="14" fill="#248fc7" font-weight="700" text-anchor="middle">LM</text>
+<text x="1132" y="42" font-size="16" fill="#222533" font-weight="600" text-anchor="start">Lia Martins</text>
+<text x="1233" y="41" font-size="18" fill="#717987" font-weight="400" text-anchor="start">⌄</text>
+<rect x="10" y="94" width="160" height="50" rx="10" fill="#eaf6fd"/>
+<path transform="translate(23 109)" d="M0 0h8v8H0zM12 0h8v8h-8zM0 12h8v8H0zM12 12h8v8h-8z" stroke="#248fc7" fill="none" stroke-width="2"/>
+<text x="56" y="125" font-size="14" fill="#248fc7" font-weight="700" text-anchor="start">Home</text>
+<path transform="translate(23 169)" d="M0 2h20v5a3 3 0 0 0 0 6v5H0v-5a3 3 0 0 0 0-6zM13 4v12" stroke="#717987" fill="none" stroke-width="2"/>
+<text x="56" y="185" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Ticket</text>
+<path transform="translate(23 229)" d="M1 19v-2q0-6 8-6t8 6v2M5 5a4 4 0 1 0 8 0 4 4 0 1 0-8 0" stroke="#717987" fill="none" stroke-width="2"/>
+<text x="56" y="245" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Usuários</text>
+<path transform="translate(23 289)" d="M0 2h20v16H0zM4 6h4v5H4zM11 6h6M11 10h6M4 14h13" stroke="#717987" fill="none" stroke-width="2"/>
+<text x="56" y="305" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Administração</text>
+<path transform="translate(23 349)" d="M16 8A8 8 0 1 1 0 8 8 8 0 1 1 16 8M14 14l7 7" stroke="#717987" fill="none" stroke-width="2"/>
+<text x="56" y="365" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Zendesk</text>
+<text x="208" y="117" font-size="29" fill="#222533" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="208" y="143" font-size="16" fill="#717987" font-weight="400" text-anchor="start">Visão geral do sistema de suporte</text>
+<rect x="208" y="166" width="247" height="145" rx="16" fill="url(#orange)"/>
+<text x="226" y="200" font-size="16" fill="#fff" font-weight="500" text-anchor="start">Total de Tickets</text>
+<text x="226" y="250" font-size="40" fill="white" font-weight="700" text-anchor="start">216</text>
+<rect x="357" y="220" width="78" height="29" rx="9" fill="#16b879"/>
+<text x="425" y="241" font-size="16" fill="white" font-weight="700" text-anchor="end">↗ 8%</text>
+<text x="226" y="289" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Comparado ao mês anterior</text>
+<rect x="474" y="166" width="247" height="145" rx="16" fill="white"/>
+<text x="492" y="200" font-size="16" fill="#717987" font-weight="500" text-anchor="start">Tickets Abertos</text>
+<text x="492" y="250" font-size="40" fill="#222533" font-weight="700" text-anchor="start">56</text>
+<text x="691" y="241" font-size="16" fill="#e94752" font-weight="700" text-anchor="end">↗ 3.7%</text>
+<text x="492" y="289" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Comparado ao mês anterior</text>
+<rect x="740" y="166" width="247" height="145" rx="16" fill="white"/>
+<text x="758" y="200" font-size="16" fill="#717987" font-weight="500" text-anchor="start">Tickets Pendentes</text>
+<text x="758" y="250" font-size="40" fill="#222533" font-weight="700" text-anchor="start">14</text>
+<text x="957" y="241" font-size="16" fill="#139856" font-weight="700" text-anchor="end">↘ 33.3%</text>
+<text x="758" y="289" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Comparado ao mês anterior</text>
+<rect x="1006" y="166" width="247" height="145" rx="16" fill="white"/>
+<text x="1024" y="200" font-size="16" fill="#717987" font-weight="500" text-anchor="start">Tickets Atrasados</text>
+<text x="1024" y="250" font-size="40" fill="#e94752" font-weight="700" text-anchor="start">4</text>
+<text x="1223" y="241" font-size="16" fill="#139856" font-weight="700" text-anchor="end">↘ 50%</text>
+<text x="1024" y="289" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Comparado ao mês anterior</text>
+<rect x="208" y="336" width="690" height="440" rx="16" fill="white"/>
+<rect x="918" y="336" width="335" height="440" rx="16" fill="white"/>
+<text x="232" y="374" font-size="21" fill="#222533" font-weight="700" text-anchor="start">Tendência Semanal</text>
+<text x="232" y="398" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Volume de tickets no período selecionado</text>
+<rect x="733" y="356" width="139" height="37" rx="8" fill="#f3f5f8"/>
+<text x="746" y="380" font-size="15" fill="#222533" font-weight="500" text-anchor="start">Esta semana  ▾</text>
+<text x="942" y="374" font-size="21" fill="#222533" font-weight="700" text-anchor="start">Distribuição</text>
+<text x="942" y="398" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Por status · Todos os meses</text>
+<text x="243" y="719" font-size="14" fill="#717987" font-weight="400" text-anchor="end">0</text>
+<path d="M257 714H868" stroke="#e5e7ec" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="243" y="653" font-size="14" fill="#717987" font-weight="400" text-anchor="end">5</text>
+<path d="M257 648H868" stroke="#e5e7ec" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="243" y="587" font-size="14" fill="#717987" font-weight="400" text-anchor="end">10</text>
+<path d="M257 582H868" stroke="#e5e7ec" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="243" y="521" font-size="14" fill="#717987" font-weight="400" text-anchor="end">15</text>
+<path d="M257 516H868" stroke="#e5e7ec" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="243" y="455" font-size="14" fill="#717987" font-weight="400" text-anchor="end">20</text>
+<path d="M257 450H868" stroke="#e5e7ec" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="650" cy="423" r="6" fill="#ff9432"/>
+<text x="663" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Abertos</text>
+<g clip-path="url(#plot)">
+<path d="M260 621.6 C310 621.6 310 529.2 360 529.2 C410 529.2 410 595.2 460 595.2 C510 595.2 510 568.8 560 568.8 C610 568.8 610 648 660 648 C710 648 710 502.8 760 502.8 C810 502.8 810 608.4 860 608.4 V714 H260Z" fill="url(#open)"/><path d="M260 621.6 C310 621.6 310 529.2 360 529.2 C410 529.2 410 595.2 460 595.2 C510 595.2 510 568.8 560 568.8 C610 568.8 610 648 660 648 C710 648 710 502.8 760 502.8 C810 502.8 810 608.4 860 608.4" stroke="#ff9432" stroke-width="4" fill="none"/>
+<circle cx="260" cy="621.6" r="7" fill="white"/>
+<circle cx="260" cy="621.6" r="5" fill="#ff9432"/>
+<circle cx="360" cy="529.2" r="7" fill="white"/>
+<circle cx="360" cy="529.2" r="5" fill="#ff9432"/>
+<circle cx="460" cy="595.2" r="7" fill="white"/>
+<circle cx="460" cy="595.2" r="5" fill="#ff9432"/>
+<circle cx="560" cy="568.8" r="7" fill="white"/>
+<circle cx="560" cy="568.8" r="5" fill="#ff9432"/>
+<circle cx="660" cy="648" r="7" fill="white"/>
+<circle cx="660" cy="648" r="5" fill="#ff9432"/>
+<circle cx="760" cy="502.8" r="7" fill="white"/>
+<circle cx="760" cy="502.8" r="5" fill="#ff9432"/>
+<circle cx="860" cy="608.4" r="7" fill="white"/>
+<circle cx="860" cy="608.4" r="5" fill="#ff9432"/>
+</g>
+<text x="260" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">16/12</text>
+<text x="360" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">17/12</text>
+<text x="460" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">18/12</text>
+<text x="560" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">19/12</text>
+<text x="660" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">20/12</text>
+<text x="760" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">21/12</text>
+<text x="860" y="744" font-size="14" fill="#717987" font-weight="400" text-anchor="middle">22/12</text>
+<circle cx="754" cy="423" r="6" fill="#3ac977"/>
+<text x="767" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Resolvidos</text>
+<g clip-path="url(#plot)">
+<path d="M260 661.2 C310 661.2 310 621.6 360 621.6 C410 621.6 410 648 460 648 C510 648 510 516 560 516 C610 516 610 568.8 660 568.8 C710 568.8 710 608.4 760 608.4 C810 608.4 810 476.4 860 476.4 V714 H260Z" fill="url(#solved)"/><path d="M260 661.2 C310 661.2 310 621.6 360 621.6 C410 621.6 410 648 460 648 C510 648 510 516 560 516 C610 516 610 568.8 660 568.8 C710 568.8 710 608.4 760 608.4 C810 608.4 810 476.4 860 476.4" stroke="#3ac977" stroke-width="4" fill="none"/>
+<circle cx="260" cy="661.2" r="7" fill="white"/>
+<circle cx="260" cy="661.2" r="5" fill="#3ac977"/>
+<circle cx="360" cy="621.6" r="7" fill="white"/>
+<circle cx="360" cy="621.6" r="5" fill="#3ac977"/>
+<circle cx="460" cy="648" r="7" fill="white"/>
+<circle cx="460" cy="648" r="5" fill="#3ac977"/>
+<circle cx="560" cy="516" r="7" fill="white"/>
+<circle cx="560" cy="516" r="5" fill="#3ac977"/>
+<circle cx="660" cy="568.8" r="7" fill="white"/>
+<circle cx="660" cy="568.8" r="5" fill="#3ac977"/>
+<circle cx="760" cy="608.4" r="7" fill="white"/>
+<circle cx="760" cy="608.4" r="5" fill="#3ac977"/>
+<circle cx="860" cy="476.4" r="7" fill="white"/>
+<circle cx="860" cy="476.4" r="5" fill="#3ac977"/>
+</g>
+<path d="M1087.2747630282388 424.02843601891107 A91 91 0 0 1 1175.8041309066439 520.9673956035349" fill="none" stroke="#FF9432" stroke-width="28"/>
+<circle cx="958" cy="651" r="7" fill="#FF9432"/>
+<text x="974" y="656" font-size="16" fill="#222533" font-weight="400" text-anchor="start">Abertos</text>
+<text x="1218" y="656" font-size="16" fill="#222533" font-weight="600" text-anchor="end">26%</text>
+<path d="M1175.392403912975 525.4982529419702 A91 91 0 0 1 1160.3994287750402 565.9502319955233" fill="none" stroke="#FFC107" stroke-width="28"/>
+<circle cx="958" cy="683" r="7" fill="#FFC107"/>
+<text x="974" y="688" font-size="16" fill="#222533" font-weight="400" text-anchor="start">Pendentes</text>
+<text x="1218" y="688" font-size="16" fill="#222533" font-weight="600" text-anchor="end">8%</text>
+<path d="M1157.7587488534184 569.654958286373 A91 91 0 0 1 1000.5864581659765 481.0095019890032" fill="none" stroke="#3AC977" stroke-width="28"/>
+<circle cx="958" cy="715" r="7" fill="#3AC977"/>
+<text x="974" y="720" font-size="16" fill="#222533" font-weight="400" text-anchor="start">Resolvidos</text>
+<text x="1218" y="720" font-size="16" fill="#222533" font-weight="600" text-anchor="end">47%</text>
+<path d="M1002.390769966094 476.83306256450226 A91 91 0 0 1 1082.7252369717612 424.02843601891107" fill="none" stroke="#6C757D" stroke-width="28"/>
+<circle cx="958" cy="747" r="7" fill="#6C757D"/>
+<text x="974" y="752" font-size="16" fill="#222533" font-weight="400" text-anchor="start">Fechados</text>
+<text x="1218" y="752" font-size="16" fill="#222533" font-weight="600" text-anchor="end">19%</text>
+<text x="1085" y="516" font-size="38" fill="#222533" font-weight="700" text-anchor="middle">416</text>
+<text x="1085" y="541" font-size="16" fill="#717987" font-weight="400" text-anchor="middle">Tickets</text>
+<g class="tip"><path stroke="#777" stroke-dasharray="5 6" d="M560 447V714"/>
+<rect x="575" y="461" width="171" height="93" rx="10" fill="#242c40"/>
+<text x="591" y="487" font-size="16" fill="white" font-weight="700" text-anchor="start">19/12/2026</text>
+<circle cx="592" cy="509" r="5" fill="#ff9432"/>
+<text x="605" y="514" font-size="15" fill="white" font-weight="400" text-anchor="start">Abertos: 11</text>
+<circle cx="592" cy="533" r="5" fill="#3ac977"/>
+<text x="605" y="538" font-size="15" fill="white" font-weight="400" text-anchor="start">Resolvidos: 15</text>
+</g><g id="tickets">
+<rect x="180" y="72" width="1100" height="728" fill="#f2f4f8" rx="0"/>
+<rect x="245" y="8" width="360" height="55" fill="white" rx="0"/>
+<text x="250" y="44" font-size="23" fill="#222533" font-weight="700" text-anchor="start">Listar Tickets</text>
+<rect x="0" y="78" width="180" height="440" fill="white" rx="0"/>
+<rect x="10" y="154" width="160" height="50" fill="#eaf6fd" rx="10"/>
+<path transform="translate(23 109)" d="M0 0h8v8H0zM12 0h8v8h-8zM0 12h8v8H0zM12 12h8v8h-8z" stroke="#717987" fill="none" stroke-width="2"/>
+<text x="56" y="125" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Home</text>
+<path transform="translate(23 169)" d="M0 2h20v5a3 3 0 0 0 0 6v5H0v-5a3 3 0 0 0 0-6zM13 4v12" stroke="#248fc7" fill="none" stroke-width="2"/>
+<text x="56" y="185" font-size="14" fill="#248fc7" font-weight="700" text-anchor="start">Ticket</text>
+<g transform="translate(0 76)"><path transform="translate(23 229)" d="M1 19v-2q0-6 8-6t8 6v2M5 5a4 4 0 1 0 8 0 4 4 0 1 0-8 0" stroke="#717987" fill="none" stroke-width="2"/></g>
+<g transform="translate(0 76)"><text x="56" y="245" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Usuários</text></g>
+<g transform="translate(0 76)"><path transform="translate(23 289)" d="M0 2h20v16H0zM4 6h4v5H4zM11 6h6M11 10h6M4 14h13" stroke="#717987" fill="none" stroke-width="2"/></g>
+<g transform="translate(0 76)"><text x="56" y="305" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Administração</text></g>
+<g transform="translate(0 76)"><path transform="translate(23 349)" d="M16 8A8 8 0 1 1 0 8 8 8 0 1 1 16 8M14 14l7 7" stroke="#717987" fill="none" stroke-width="2"/></g>
+<g transform="translate(0 76)"><text x="56" y="365" font-size="14" fill="#717987" font-weight="500" text-anchor="start">Zendesk</text></g>
+<text x="40" y="229" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Criar Ticket</text>
+<text x="40" y="261" font-size="14" fill="#248fc7" font-weight="700" text-anchor="start">Listar Tickets</text>
+<text x="209" y="116" font-size="17" fill="#248fc7" font-weight="600" text-anchor="start">Ticket</text>
+<text x="274" y="116" font-size="17" fill="#717987" font-weight="400" text-anchor="start">›   Todos os Tickets</text>
+<rect x="208" y="145" width="1045" height="631" fill="white" rx="16"/>
+<text x="232" y="190" font-size="22" fill="#222533" font-weight="700" text-anchor="start">Todos os Tickets</text>
+<rect x="1094" y="162" width="135" height="43" fill="#248fc7" rx="9"/>
+<text x="1161" y="189" font-size="16" fill="white" font-weight="600" text-anchor="middle">Criar ticket</text>
+<rect x="208" y="220" width="1045" height="1" fill="#e8eaf0" rx="0"/>
+<text x="233" y="260" font-size="15" fill="#222533" font-weight="400" text-anchor="start">Mostrar</text>
+<rect x="302" y="237" width="68" height="34" fill="#f2f5f9" rx="7"/>
+<text x="316" y="259" font-size="15" fill="#222533" font-weight="400" text-anchor="start">10  ▾</text>
+<text x="948" y="260" font-size="15" fill="#222533" font-weight="400" text-anchor="start">Buscar:</text>
+<rect x="1008" y="236" width="220" height="36" rx="7" fill="none" stroke="#d9dee5"/>
+<rect x="229" y="288" width="1002" height="40" fill="#f2f5f9" rx="6"/>
+<text x="240" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">ID</text>
+<text x="298" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Título</text>
+<text x="506" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Tipo</text>
+<text x="610" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Urgência</text>
+<text x="714" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Status</text>
+<text x="856" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Data de Criação</text>
+<text x="997" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Última Atualização</text>
+<text x="1148" y="313" font-size="14" fill="#222533" font-weight="700" text-anchor="start">Ações</text>
+<rect x="230" y="365" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="352" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#416</text>
+<text x="298" y="352" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Acesso ao painel</text>
+<text x="506" y="352" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Requisição</text>
+<text x="610" y="352" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Média</text>
+<text x="856" y="352" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 16:30</text>
+<text x="997" y="352" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 16:30</text>
+<rect x="711" y="334" width="112" height="26" fill="#e1f1ff" rx="13"/>
+<text x="767" y="352" font-size="14" fill="#1271b7" font-weight="600" text-anchor="middle">Novo</text>
+<rect x="1148" y="334" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="334" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 334)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="403" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="390" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#415</text>
+<text x="298" y="390" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Falha na sincronização</text>
+<text x="506" y="390" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Incidente</text>
+<text x="610" y="390" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Alta</text>
+<text x="856" y="390" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 16:28</text>
+<text x="997" y="390" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 16:40</text>
+<rect x="711" y="372" width="112" height="26" fill="#fff0c2" rx="13"/>
+<text x="767" y="390" font-size="14" fill="#915900" font-weight="600" text-anchor="middle">Pendente</text>
+<rect x="1148" y="372" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="372" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 372)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="441" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#414</text>
+<text x="298" y="428" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Cadastro de equipe</text>
+<text x="506" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Requisição</text>
+<text x="610" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Baixa</text>
+<text x="856" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 15:26</text>
+<text x="997" y="428" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 15:38</text>
+<rect x="711" y="410" width="112" height="26" fill="#daf7e8" rx="13"/>
+<text x="767" y="428" font-size="14" fill="#08784d" font-weight="600" text-anchor="middle">Solucionado</text>
+<rect x="1148" y="410" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="410" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 410)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="479" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="466" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#413</text>
+<text x="298" y="466" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Relatório de vendas</text>
+<text x="506" y="466" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Requisição</text>
+<text x="610" y="466" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Média</text>
+<text x="856" y="466" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 15:24</text>
+<text x="997" y="466" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 15:36</text>
+<rect x="711" y="448" width="112" height="26" fill="#e4e6ec" rx="13"/>
+<text x="767" y="466" font-size="14" fill="#414755" font-weight="600" text-anchor="middle">Fechado</text>
+<rect x="1148" y="448" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="448" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 448)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="517" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="504" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#412</text>
+<text x="298" y="504" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Envio de mensagens</text>
+<text x="506" y="504" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Incidente</text>
+<text x="610" y="504" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Alta</text>
+<text x="856" y="504" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 14:22</text>
+<text x="997" y="504" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 14:34</text>
+<rect x="711" y="486" width="112" height="26" fill="#daf7e8" rx="13"/>
+<text x="767" y="504" font-size="14" fill="#08784d" font-weight="600" text-anchor="middle">Solucionado</text>
+<rect x="1148" y="486" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="486" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 486)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="555" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="542" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#411</text>
+<text x="298" y="542" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Atualizar permissões</text>
+<text x="506" y="542" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Requisição</text>
+<text x="610" y="542" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Média</text>
+<text x="856" y="542" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 14:20</text>
+<text x="997" y="542" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 14:20</text>
+<rect x="711" y="524" width="112" height="26" fill="#e1f1ff" rx="13"/>
+<text x="767" y="542" font-size="14" fill="#1271b7" font-weight="600" text-anchor="middle">Novo</text>
+<rect x="1148" y="524" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="524" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 524)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="593" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="580" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#410</text>
+<text x="298" y="580" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Importação de contatos</text>
+<text x="506" y="580" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Incidente</text>
+<text x="610" y="580" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Alta</text>
+<text x="856" y="580" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 13:18</text>
+<text x="997" y="580" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 13:30</text>
+<rect x="711" y="562" width="112" height="26" fill="#fff0c2" rx="13"/>
+<text x="767" y="580" font-size="14" fill="#915900" font-weight="600" text-anchor="middle">Pendente</text>
+<rect x="1148" y="562" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="562" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 562)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="631" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="618" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#409</text>
+<text x="298" y="618" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Recuperar senha</text>
+<text x="506" y="618" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Requisição</text>
+<text x="610" y="618" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Alta</text>
+<text x="856" y="618" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 13:16</text>
+<text x="997" y="618" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 13:28</text>
+<rect x="711" y="600" width="112" height="26" fill="#daf7e8" rx="13"/>
+<text x="767" y="618" font-size="14" fill="#08784d" font-weight="600" text-anchor="middle">Solucionado</text>
+<rect x="1148" y="600" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="600" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 600)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="669" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="656" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#408</text>
+<text x="298" y="656" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Ajustar notificações</text>
+<text x="506" y="656" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Requisição</text>
+<text x="610" y="656" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Baixa</text>
+<text x="856" y="656" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 12:14</text>
+<text x="997" y="656" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 12:26</text>
+<rect x="711" y="638" width="112" height="26" fill="#e4e6ec" rx="13"/>
+<text x="767" y="656" font-size="14" fill="#414755" font-weight="600" text-anchor="middle">Fechado</text>
+<rect x="1148" y="638" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="638" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 638)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<rect x="230" y="707" width="998" height="1" fill="#edf0f4" rx="0"/>
+<text x="240" y="694" font-size="14" fill="#717987" font-weight="400" text-anchor="start">#407</text>
+<text x="298" y="694" font-size="14" fill="#222533" font-weight="600" text-anchor="start">Integração de agenda</text>
+<text x="506" y="694" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Incidente</text>
+<text x="610" y="694" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Média</text>
+<text x="856" y="694" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 12:12</text>
+<text x="997" y="694" font-size="14" fill="#717987" font-weight="400" text-anchor="start">22/12/26 12:24</text>
+<rect x="711" y="676" width="112" height="26" fill="#daf7e8" rx="13"/>
+<text x="767" y="694" font-size="14" fill="#08784d" font-weight="600" text-anchor="middle">Solucionado</text>
+<rect x="1148" y="676" width="28" height="26" fill="#248fc7" rx="5"/>
+<rect x="1184" y="676" width="28" height="26" fill="#f05c64" rx="5"/>
+<g transform="translate(1148 676)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.7"><path d="M8 19l1-4 9-9 3 3-9 9zM16 8l3 3M44 9h12m-10 1 1 10h6l1-10m-6-3h4m-2 5v5"/></g>
+<text x="232" y="748" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Mostrando 1 a 10 de 416 entradas</text>
+<text x="896" y="748" font-size="14" fill="#717987" font-weight="400" text-anchor="start">Anterior</text>
+<rect x="966" y="726" width="32" height="32" fill="#248fc7" rx="8"/>
+<text x="982" y="748" font-size="15" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="1014" y="748" font-size="14" fill="#248fc7" font-weight="400" text-anchor="start">2　 3　 …　 42　 Próximo</text>
+</g>
+<a href="#home" aria-label="Home"><rect x="10" y="94" width="160" height="50" fill="transparent"/></a>
+<a href="#tickets" aria-label="Listar tickets"><rect x="10" y="154" width="160" height="50" fill="transparent"/></a>
+</svg>

@@ -54,3 +54,85 @@ html {
     662.53728, 40.26458, 0, 1
   );
 }
+
+.cdconnect-devices {
+  container-type: inline-size;
+  align-items: flex-start;
+}
+
+.cdconnect-phone {
+  position: relative;
+  width: 47.5%;
+  padding: 1.35%;
+  border-radius: 15% / 6.5%;
+  background: linear-gradient(130deg, #c9cbd0, #383940 16%, #18181b 53%, #afb1b5 82%, #38393c);
+  box-shadow: inset 0 0 0 1px #38383d, inset 0 0 0 2px #ffffff70,
+    inset 0 0 0 1.5cqw #0b0b0d, 0 2px 0 #333438,
+    0 1cqw 2cqw -0.6cqw #15152130, 0 4cqw 6cqw -3cqw #16162238;
+}
+
+.cdconnect-phone + .cdconnect-phone {
+  margin-top: 8%;
+}
+
+.cdconnect-phone::before,
+.cdconnect-phone::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: -0.4cqw;
+  width: 0.5cqw;
+  height: 8%;
+  background: linear-gradient(#aaa, #292a2e 10%, #555 90%, #111);
+  border-radius: 1cqw;
+  box-shadow: 0 10cqw 0 #36383e;
+}
+
+.cdconnect-phone::after {
+  left: auto;
+  right: -0.4cqw;
+  top: 26%;
+  height: 12%;
+  box-shadow: none;
+}
+
+.cdconnect-glass {
+  overflow: hidden;
+  border-radius: 13% / 5.5%;
+  background: white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rescue-hint {
+    animation-name: rescue-float;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-timing-function: steps(3);
+  }
+  @keyframes rescue-float {
+    50% { transform: translateY(-3px); }
+  }
+}
+
+.logo-window { mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent); }
+.logo-track { animation: brands 38s linear infinite; }
+.logo-window:hover .logo-track { animation-play-state: paused; }
+@keyframes brands { to { transform: translateX(-50%); } }
+
+.logo-window:has(:focus-visible) { mask-image: none; overflow-x: auto; }
+.logo-window:has(:focus-visible) .logo-track { animation: none; }
+.logo-window:has(:focus-visible) [aria-hidden="true"] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-window { mask-image: none; overflow-x: auto; }
+  .logo-track { animation: none; }
+  .logo-track [aria-hidden="true"] { display: none; }
+}
+
+body:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  .revealed, dialog[open] { animation: reveal .45s ease-out; }
+}
